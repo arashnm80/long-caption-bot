@@ -8,10 +8,13 @@ SCRIPT_NAME="long_caption_bot.py"
 SCRIPT_DIR=$(dirname "$(realpath "$0")")
 cd "$SCRIPT_DIR"
 
+# private-router sits next to this repo; set PRIVATE_ROUTER_DIR to use another copy
+PRIVATE_ROUTER_DIR="${PRIVATE_ROUTER_DIR:-$SCRIPT_DIR/../private-router}"
+
 # private-router must be up (owns Telethon)
 if ! curl -sf http://127.0.0.1:3010/health >/dev/null; then
     echo "private-router is down — starting it first..."
-    /root/Storage/personal-repos/private-router/restart.sh
+    "$PRIVATE_ROUTER_DIR/restart.sh"
     sleep 2
 fi
 
@@ -27,9 +30,9 @@ fi
 
 # shellcheck disable=SC1091
 set -a
-if [ -f /root/Storage/personal-repos/private-router/.env ]; then
+if [ -f "$PRIVATE_ROUTER_DIR/.env" ]; then
     # shellcheck disable=SC1091
-    . /root/Storage/personal-repos/private-router/.env
+    . "$PRIVATE_ROUTER_DIR/.env"
 fi
 set +a
 
