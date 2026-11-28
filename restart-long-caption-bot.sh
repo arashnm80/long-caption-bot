@@ -11,7 +11,7 @@ cd "$SCRIPT_DIR"
 # private-router must be up (owns Telethon)
 if ! curl -sf http://127.0.0.1:3010/health >/dev/null; then
     echo "private-router is down — starting it first..."
-    /root/Storage/private-router/restart.sh
+    /root/Storage/personal-repos/private-router/restart.sh
     sleep 2
 fi
 
@@ -27,9 +27,9 @@ fi
 
 # shellcheck disable=SC1091
 set -a
-if [ -f /root/Storage/private-router/.env ]; then
+if [ -f /root/Storage/personal-repos/private-router/.env ]; then
     # shellcheck disable=SC1091
-    . /root/Storage/private-router/.env
+    . /root/Storage/personal-repos/private-router/.env
 fi
 set +a
 
