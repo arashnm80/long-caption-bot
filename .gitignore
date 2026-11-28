@@ -8,3 +8,4 @@ venv/
 *.log
 test.py
 blocked_users.json
+*.pid
